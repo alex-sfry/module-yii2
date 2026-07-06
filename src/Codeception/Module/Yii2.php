@@ -395,6 +395,7 @@ class Yii2 extends Framework implements ActiveRecord, MultiSession, PartedModule
 
     public function _failed(TestInterface $test, $fail): void
     {
+        $this->yiiLogger = new Yii2Connector\Logger();
         $log = $this->yiiLogger->getAndClearLog();
         if ($log !== '') {
             $test->getMetadata()->addReport('yii-log', $log);
